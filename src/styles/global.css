@@ -1,0 +1,35 @@
+@import "tailwindcss";
+@import "./tokens.css";
+@import "./semantic.css";
+
+@theme {
+  --color-surface-1: var(--surface-1);
+  --color-surface-2: var(--surface-2);
+  --color-fg:        var(--fg);
+  --color-fg-muted:  var(--fg-muted);
+  --color-border:    var(--border);
+  --color-accent:    var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-fg: var(--accent-fg);
+  --color-ring:      var(--ring);
+  --color-destructive:    var(--destructive);
+  --color-destructive-fg: var(--destructive-fg);
+
+  --radius-sm:   var(--radius-sm);
+  --radius-md:   var(--radius-md);
+  --radius-lg:   var(--radius-lg);
+  --radius-pill: var(--radius-pill);
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+html, body {
+  background: var(--surface-1);
+  color: var(--fg);
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}

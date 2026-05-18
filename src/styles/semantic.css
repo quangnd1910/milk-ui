@@ -1,0 +1,27 @@
+:root {
+  --surface-1: var(--neutral-50);
+  --surface-2: var(--neutral-100);
+  --fg:        var(--neutral-900);
+  --fg-muted:  var(--neutral-600);
+  --border:    var(--neutral-200);
+  --accent:    var(--orange-500);
+  --accent-hover: var(--orange-600);
+  --accent-fg: oklch(98% 0 0);
+  --ring:      var(--orange-500);
+  --destructive:    oklch(58% 0.22 25);
+  --destructive-fg: oklch(98% 0 0);
+}
+
+.dark {
+  --surface-1: oklch(14% 0 0);
+  --surface-2: oklch(18% 0 0);
+  --fg:        var(--neutral-50);
+  --fg-muted:  var(--neutral-400);
+  --border:    oklch(26% 0 0);
+  --accent:    var(--orange-500);
+  --accent-hover: var(--orange-300);
+  --accent-fg: oklch(14% 0 0);
+  --ring:      var(--orange-500);
+  --destructive:    oklch(64% 0.22 25);
+  --destructive-fg: oklch(98% 0 0);
+}

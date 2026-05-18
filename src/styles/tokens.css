@@ -1,0 +1,39 @@
+:root {
+  /* Neutral ramp — OKLCH */
+  --neutral-50:  oklch(98% 0 0);
+  --neutral-100: oklch(96% 0 0);
+  --neutral-200: oklch(92% 0 0);
+  --neutral-300: oklch(86% 0 0);
+  --neutral-400: oklch(72% 0 0);
+  --neutral-500: oklch(60% 0 0);
+  --neutral-600: oklch(48% 0 0);
+  --neutral-700: oklch(36% 0 0);
+  --neutral-800: oklch(24% 0 0);
+  --neutral-900: oklch(14% 0 0);
+
+  /* Accent — warm orange */
+  --orange-50:  oklch(97% 0.02 60);
+  --orange-100: oklch(94% 0.05 55);
+  --orange-300: oklch(83% 0.12 50);
+  --orange-500: oklch(70% 0.18 45);
+  --orange-600: oklch(64% 0.20 42);
+  --orange-700: oklch(56% 0.20 40);
+
+  /* Radii */
+  --radius-sm:   6px;
+  --radius-md:   10px;
+  --radius-lg:   14px;
+  --radius-pill: 999px;
+
+  /* Durations */
+  --duration-press:     160ms;
+  --duration-tooltip:   150ms;
+  --duration-tooltip-x: 100ms;
+  --duration-tabs:      180ms;
+  --duration-dialog:    240ms;
+  --duration-dialog-x:  180ms;
+
+  /* Easings */
+  --ease-out:    cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
