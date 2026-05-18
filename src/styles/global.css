@@ -15,10 +15,10 @@
   --color-destructive:    var(--destructive);
   --color-destructive-fg: var(--destructive-fg);
 
-  --radius-sm:   var(--radius-sm);
-  --radius-md:   var(--radius-md);
-  --radius-lg:   var(--radius-lg);
-  --radius-pill: var(--radius-pill);
+  --radius-sm:   6px;
+  --radius-md:   10px;
+  --radius-lg:   14px;
+  --radius-pill: 999px;
 }
 
 @custom-variant dark (&:where(.dark, .dark *));
