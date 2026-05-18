@@ -1,0 +1,53 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Design System/Motion" />
+
+# Motion
+
+Personality: **Warm / Playful**. Slower than Crisp, mild bounce. References: Sonner, Family, Arc.
+
+## Easing curves
+
+<div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 24, marginBottom: 32 }}>
+  <div>
+    <div style={{ fontFamily: "ui-monospace, monospace", fontSize: 12 }}>--ease-out</div>
+    <div style={{ fontSize: 12, opacity: 0.7, marginBottom: 8 }}>cubic-bezier(0.23, 1, 0.32, 1)</div>
+    <div style={{ fontSize: 12 }}>Entering and exiting</div>
+    <svg viewBox="0 0 100 100" style={{ width: "100%", height: 160, marginTop: 8, background: "var(--surface-2)", borderRadius: 8 }}>
+      <path d="M 0 100 C 23 0, 32 32, 100 0" stroke="var(--accent)" strokeWidth="2" fill="none" />
+    </svg>
+  </div>
+  <div>
+    <div style={{ fontFamily: "ui-monospace, monospace", fontSize: 12 }}>--ease-in-out</div>
+    <div style={{ fontSize: 12, opacity: 0.7, marginBottom: 8 }}>cubic-bezier(0.77, 0, 0.175, 1)</div>
+    <div style={{ fontSize: 12 }}>On-screen movement (tab indicator)</div>
+    <svg viewBox="0 0 100 100" style={{ width: "100%", height: 160, marginTop: 8, background: "var(--surface-2)", borderRadius: 8 }}>
+      <path d="M 0 100 C 77 100, 17 0, 100 0" stroke="var(--accent)" strokeWidth="2" fill="none" />
+    </svg>
+  </div>
+</div>
+
+## Durations
+
+| Element | Duration | Why |
+|---|---|---|
+| Button press | 160ms | Instant feedback, interruptible |
+| Tooltip open | 150ms | Hover-frequent — kept fast |
+| Tooltip close | 100ms | Asymmetric: exits are quicker |
+| Tabs indicator | 180ms | Drastically reduced — tens-per-session |
+| Dialog open | 240ms | Occasional — can be slightly slower |
+| Dialog close | 180ms | Asymmetric exit |
+
+## Springs
+
+Used only where physics makes sense: drag, drawer, toast.
+
+```ts
+spring.drawer  // duration 0.5, bounce 0.25
+spring.toast   // duration 0.4, bounce 0.20
+```
+
+## Reduced motion
+
+All components honor `prefers-reduced-motion: reduce` by dropping transforms and
+keeping opacity transitions. Toggle the toolbar in Storybook to verify.
