@@ -1,17 +1,20 @@
-import type { StorybookConfig } from '@storybook/react-vite';
+import type { StorybookConfig } from "@storybook/react-vite";
 
 const config: StorybookConfig = {
-  "stories": [
-    "../stories/**/*.mdx",
-    "../stories/**/*.stories.@(js|jsx|mjs|ts|tsx)"
+  stories: [
+    "../src/stories/**/*.mdx",
+    "../src/stories/**/*.stories.@(ts|tsx)",
+    "../src/components/**/*.stories.@(ts|tsx)",
   ],
-  "addons": [
-    "@chromatic-com/storybook",
-    "@storybook/addon-vitest",
+  addons: [
     "@storybook/addon-a11y",
+    "@storybook/addon-themes",
     "@storybook/addon-docs",
-    "@storybook/addon-mcp"
+    "@storybook/addon-vitest",
+    "@chromatic-com/storybook",
   ],
-  "framework": "@storybook/react-vite"
+  framework: { name: "@storybook/react-vite", options: {} },
+  typescript: { reactDocgen: "react-docgen-typescript" },
 };
+
 export default config;
