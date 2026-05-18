@@ -36,3 +36,5 @@ yarn-error.log*
 
 # Claude session
 .claude/
+
+*storybook.log
