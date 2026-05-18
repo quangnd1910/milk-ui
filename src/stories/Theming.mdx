@@ -1,0 +1,47 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Design System/Theming" />
+
+# Theming
+
+Light + dark out of the box. Re-theme by overriding semantic tokens.
+
+## Toggle
+
+Use the **paintbrush** icon in the Storybook toolbar above. It toggles `class="dark"` on
+the document root; semantic tokens scoped to `.dark` take over.
+
+## Re-theme by overriding semantic tokens
+
+Drop a new stylesheet after `semantic.css` that redefines the tokens for your brand:
+
+```css
+:root {
+  --accent:       oklch(72% 0.16 220);   /* swap to a cool blue */
+  --accent-fg:    oklch(98% 0 0);
+  --accent-hover: oklch(64% 0.18 220);
+  --ring:         var(--accent);
+}
+```
+
+Every component picks up the new value automatically because they all reference
+`bg-accent`, `text-accent-fg`, `ring-ring` — never raw primitives.
+
+## Adding a third brand
+
+Add a scoped class:
+
+```css
+.brand-aurora {
+  --accent: oklch(70% 0.15 160);
+  --accent-fg: oklch(14% 0 0);
+}
+```
+
+Wrap a region: `<section className="brand-aurora">…</section>`.
+
+## What you cannot re-theme (yet)
+
+- Type scale and font family — set on `html`.
+- Motion durations and easings — those are design-system commitments, not theme choices.
+- Per-component layout tokens (padding, gap inside `Card`) — change at the variant level.
