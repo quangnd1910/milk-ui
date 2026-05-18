@@ -1,0 +1,37 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Welcome" />
+
+# UI Component Library
+
+A six-component starter library with a Warm/Playful motion personality.
+
+**Components:** Button, Card, Dialog, Tabs, Tooltip, Toast (Sonner).
+
+**Stack:** React 19, Vite, Tailwind v4, Radix UI, Motion, TypeScript strict.
+
+## Design principles
+
+Every motion decision is intentional. We follow Emil Kowalski's design engineering
+philosophy ([animations.dev](https://animations.dev/)):
+
+- Custom easing curves — the built-in CSS easings are weak.
+- Asymmetric enter/exit — exits are always faster than entries.
+- No `scale(0)` entries — nothing in the real world appears from nothing.
+- `transform-origin` matches the trigger — popovers scale from where they came from.
+- Never animate keyboard-initiated, high-frequency actions.
+- `prefers-reduced-motion` keeps opacity, removes movement.
+
+Toggle the **Reduced motion** dropdown in the toolbar above to see the a11y fallback.
+
+## How to use these components
+
+These are shadcn-style. You don't `pnpm install` this library — you copy components
+into your repo:
+
+```bash
+npx shadcn add --registry <this-repo>/registry.json button
+```
+
+See **Design System → Tokens** for the token model and **Design System → Theming** to
+re-theme.

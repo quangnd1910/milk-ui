@@ -1,0 +1,71 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Design System/Tokens" />
+
+# Design Tokens
+
+The library uses a three-layer token system. Components only consume layers 2 and 3.
+
+## Layer 1 — Primitives
+
+Raw values with no meaning. OKLCH color ramps, radii, durations, easings.
+
+<div style={{
+  display: "grid",
+  gridTemplateColumns: "repeat(10, 1fr)",
+  gap: 4,
+  marginBottom: 32,
+}}>
+  {[50, 100, 200, 300, 400, 500, 600, 700, 800, 900].map((step) => (
+    <div key={step}>
+      <div style={{
+        height: 48,
+        background: `var(--neutral-${step})`,
+        borderRadius: 6,
+        border: "1px solid var(--border)",
+      }} />
+      <div style={{ fontSize: 11, marginTop: 4, fontFamily: "ui-monospace, monospace" }}>
+        neutral-{step}
+      </div>
+    </div>
+  ))}
+</div>
+
+<div style={{ display: "grid", gridTemplateColumns: "repeat(6, 1fr)", gap: 4, marginBottom: 32 }}>
+  {[50, 100, 300, 500, 600, 700].map((step) => (
+    <div key={step}>
+      <div style={{
+        height: 48,
+        background: `var(--orange-${step})`,
+        borderRadius: 6,
+        border: "1px solid var(--border)",
+      }} />
+      <div style={{ fontSize: 11, marginTop: 4, fontFamily: "ui-monospace, monospace" }}>
+        orange-{step}
+      </div>
+    </div>
+  ))}
+</div>
+
+## Layer 2 — Semantic
+
+Meaning per theme. Components reference these (`bg-surface-1`, `text-fg`).
+
+<table style={{ width: "100%", fontSize: 13 }}>
+  <thead>
+    <tr><th align="left">Token</th><th align="left">Light</th><th align="left">Dark</th></tr>
+  </thead>
+  <tbody>
+    {["surface-1","surface-2","fg","fg-muted","border","accent","accent-fg","ring"].map((t) => (
+      <tr key={t}>
+        <td style={{ fontFamily: "ui-monospace, monospace" }}>--{t}</td>
+        <td><div style={{ display: "inline-block", width: 24, height: 24, background: `var(--${t})`, border: "1px solid var(--border)", borderRadius: 4, verticalAlign: "middle" }} /></td>
+        <td><div className="dark" style={{ display: "inline-block", width: 24, height: 24, borderRadius: 4 }}><div style={{ width: 24, height: 24, background: `var(--${t})`, border: "1px solid var(--border)", borderRadius: 4 }} /></div></td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+## Layer 3 — Component tokens
+
+Each component encodes its own variant tokens via CVA. See the source files.
