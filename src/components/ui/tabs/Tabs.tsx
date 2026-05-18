@@ -19,11 +19,17 @@ import { duration, easing } from "@/lib/motion";
 import { tabsListVariants, tabsTriggerVariants, type TabsListVariants } from "./tabs.variants";
 
 /**
- * `crispActiveText` enables Emil's clip-path color-transition technique:
- * duplicate the tab labels, render an "active-colored" copy clipped behind the
- * indicator, animate the clip on tab change. Off by default — adds a second
- * pass of DOM but produces a seamless color transition that timed individual
- * color transitions can never match.
+ * `crispActiveText` highlights the active tab label in the accent color via an
+ * aria-hidden overlay. It's off by default to keep tabs neutral.
+ *
+ * v0.1 ships a SIMPLIFIED static version — the overlay is always fully visible
+ * on the active tab, so what you see is essentially `text-accent` on active.
+ *
+ * v0.2 (planned): animate the clip-path in sync with the indicator's
+ * Motion layout transition so the accent color sweeps across the label as the
+ * indicator moves — that's the full Emil Kowalski clip-path technique
+ * (https://animations.dev/). For now we get the color contrast without the
+ * sweep.
  */
 type TabsCtx = { value: string; crispActiveText: boolean; layoutId: string };
 const TabsContext = createContext<TabsCtx | null>(null);
