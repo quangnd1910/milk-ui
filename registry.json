@@ -1,0 +1,106 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "warm-ui",
+  "homepage": "https://example.com/warm-ui",
+  "items": [
+    {
+      "name": "tokens",
+      "type": "registry:style",
+      "files": [
+        { "path": "src/styles/tokens.css", "type": "registry:style" },
+        { "path": "src/styles/semantic.css", "type": "registry:style" },
+        { "path": "src/styles/global.css", "type": "registry:style" }
+      ]
+    },
+    {
+      "name": "motion",
+      "type": "registry:lib",
+      "files": [{ "path": "src/lib/motion.ts", "type": "registry:lib" }]
+    },
+    {
+      "name": "cn",
+      "type": "registry:lib",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "files": [{ "path": "src/lib/cn.ts", "type": "registry:lib" }]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": ["cn", "tokens"],
+      "files": [
+        { "path": "src/components/ui/button/Button.tsx", "type": "registry:ui" },
+        { "path": "src/components/ui/button/button.variants.ts", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": ["cn", "tokens"],
+      "files": [
+        { "path": "src/components/ui/card/Card.tsx", "type": "registry:ui" },
+        { "path": "src/components/ui/card/card.variants.ts", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "dependencies": [
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge",
+        "tailwindcss-animate"
+      ],
+      "registryDependencies": ["cn", "tokens"],
+      "files": [
+        { "path": "src/components/ui/tooltip/Tooltip.tsx", "type": "registry:ui" },
+        { "path": "src/components/ui/tooltip/tooltip.variants.ts", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "dependencies": [
+        "@radix-ui/react-tabs",
+        "motion",
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge",
+        "tailwindcss-animate"
+      ],
+      "registryDependencies": ["cn", "motion", "tokens"],
+      "files": [
+        { "path": "src/components/ui/tabs/Tabs.tsx", "type": "registry:ui" },
+        { "path": "src/components/ui/tabs/tabs.variants.ts", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "dependencies": [
+        "@radix-ui/react-dialog",
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge",
+        "tailwindcss-animate"
+      ],
+      "registryDependencies": ["cn", "tokens"],
+      "files": [
+        { "path": "src/components/ui/dialog/Dialog.tsx", "type": "registry:ui" },
+        { "path": "src/components/ui/dialog/dialog.variants.ts", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "dependencies": ["sonner"],
+      "registryDependencies": ["tokens"],
+      "files": [
+        { "path": "src/components/ui/toast/Toaster.tsx", "type": "registry:ui" },
+        { "path": "src/components/ui/toast/toast.ts", "type": "registry:ui" }
+      ]
+    }
+  ]
+}
