@@ -3,7 +3,8 @@ import { cn } from "./cn";
 
 describe("cn", () => {
   it("joins truthy class names", () => {
-    expect(cn("a", "b", false && "c", "d")).toBe("a b d");
+    const condition = false as boolean;
+    expect(cn("a", "b", condition && "c", "d")).toBe("a b d");
   });
 
   it("merges conflicting tailwind classes — later wins", () => {

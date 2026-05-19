@@ -29,26 +29,28 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Success: Story = {
-  render: () => (
-    <Button onClick={() => toast.success("Saved")}>Trigger success</Button>
-  ),
+  render: () => <Button onClick={() => toast.success("Saved")}>Trigger success</Button>,
 };
 
 export const Error: Story = {
-  render: () => (
-    <Button onClick={() => toast.error("Could not save")}>Trigger error</Button>
-  ),
+  render: () => <Button onClick={() => toast.error("Could not save")}>Trigger error</Button>,
 };
 
-export const Promise: Story = {
+export const PromiseToast: Story = {
+  name: "Promise",
   render: () => (
     <Button
       onClick={() =>
-        toast.promise(new Promise<{ name: string }>((res) => setTimeout(() => res({ name: "Project" }), 800)), {
-          loading: "Saving…",
-          success: (d) => `${d.name} saved`,
-          error: "Save failed",
-        })
+        toast.promise(
+          new globalThis.Promise<{ name: string }>((res) =>
+            setTimeout(() => res({ name: "Project" }), 800),
+          ),
+          {
+            loading: "Saving…",
+            success: (d: { name: string }) => `${d.name} saved`,
+            error: "Save failed",
+          },
+        )
       }
     >
       Trigger promise
@@ -57,14 +59,14 @@ export const Promise: Story = {
 };
 
 export const TriggerInteraction: Story = {
-  render: () => (
-    <Button onClick={() => toast("Hi from interaction test")}>Show toast</Button>
-  ),
+  render: () => <Button onClick={() => toast("Hi from interaction test")}>Show toast</Button>,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole("button", { name: /show toast/i }));
     await waitFor(async () => {
-      await expect(within(document.body).getByText(/hi from interaction test/i)).toBeInTheDocument();
+      await expect(
+        within(document.body).getByText(/hi from interaction test/i),
+      ).toBeInTheDocument();
     });
   },
 };

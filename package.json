@@ -70,5 +70,14 @@
     "extends": [
       "plugin:storybook/recommended"
     ]
+  },
+  "lint-staged": {
+    "*.{ts,tsx}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{css,mdx,json,md}": [
+      "prettier --write"
+    ]
   }
 }
